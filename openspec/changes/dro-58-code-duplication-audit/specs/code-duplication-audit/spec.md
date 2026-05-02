@@ -1,5 +1,16 @@
 ## ADDED Requirements
 
+### Requirement: Audit Scope Inventory
+The audit process SHALL document the repository snapshot, source areas inspected, exclusion rules, selected detection methods, and commands used before duplicate findings are finalized.
+
+#### Scenario: Repository inventory is captured
+- **WHEN** an engineer prepares the duplicate-code audit
+- **THEN** the audit records languages, package managers, source directories, generated or vendored paths, and available validation commands
+
+#### Scenario: Audit exclusions are justified
+- **WHEN** a file path or content class is excluded from duplicate detection
+- **THEN** the audit records the exclusion reason so reviewers can distinguish intentional scope limits from missed coverage
+
 ### Requirement: Repository Duplicate Audit
 The audit process SHALL inspect the repository for exact, near, and semantic duplicate code while excluding generated, vendored, build output, and intentionally repeated fixture content.
 
@@ -28,6 +39,10 @@ The audit deliverable SHALL provide prioritized fix proposals for actionable dup
 #### Scenario: Fix proposal is created
 - **WHEN** a duplicate finding is marked actionable
 - **THEN** the proposal identifies the recommended remediation, priority, estimated effort, expected risk, and validation steps
+
+#### Scenario: Follow-up work is grouped
+- **WHEN** multiple duplicate findings should be resolved by the same implementation change
+- **THEN** the audit groups those findings into one follow-up recommendation with shared validation guidance
 
 #### Scenario: Final report is delivered
 - **WHEN** the audit is complete
